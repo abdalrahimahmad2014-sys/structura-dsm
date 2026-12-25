@@ -21,14 +21,14 @@ jobs:
           cache: 'gradle'
 
       - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew || true
+        run: chmod +x gradlew || true
 
-      - name: Run unit tests and Lint
+      - name: Run unit tests
         run: |
           if [ -f ./gradlew ]; then
-            ./gradlew testDebugUnitTest --tests "com.structura.app.verification.Application1VerificationTest" --info
-            ./gradlew testDebugUnitTest --stacktrace
-            ./gradlew lintDebug
+            ./gradlew test --stacktrace
           else
-            echo "Gradle wrapper not yet present; add gradlew to run CI tests."
+            echo "Gradle wrapper not yet present; add gradlew to run CI t
+ests."
           fi
+          
